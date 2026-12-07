@@ -16,8 +16,8 @@ jobs:
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -39,7 +39,7 @@ jobs:
           cd /tmp
           /tmp/maliphors-package/bin/maliphors-inator-cli --version
           MALIPHORS_INATOR_DATA_DIR=/tmp/maliphors-smoke xvfb-run -a /tmp/maliphors-package/bin/maliphors-inator --smoke-test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: linux-python-${{ matrix.python }}
